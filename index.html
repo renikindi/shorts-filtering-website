@@ -1,50 +1,417 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shorts Filtering helps users discover YouTube Shorts using descriptive content filters.">
-  <title>Shorts Filtering</title>
+  <meta name="description" content="Shorts Filtering is an independent project exploring a more structured way to discover YouTube Shorts through content-based filters.">
+  <title>Shorts Filtering | Discover Shorts Your Way</title>
+
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #657187;
+      --primary: #315c91;
+      --primary-dark: #23466f;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --border: #e5eaf1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.5px;
+    }
+
+    .brand span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      padding: 100px 0 90px;
+      background: linear-gradient(135deg, #edf3fb, #f8faff 65%, #eef3f9);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      background: #dfeafa;
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 22px 0 18px;
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 21px;
+      border-radius: 8px;
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .button:hover { background: var(--primary-dark); }
+
+    section { padding: 76px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -.8px;
+      margin: 0 0 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf3fb;
+      color: var(--primary);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 { margin: 0 0 9px; font-size: 21px; }
+
+    .card p, .card li { color: var(--muted); }
+
+    .card ul { padding-left: 20px; margin-bottom: 0; }
+
+    .about {
+      background: white;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-content {
+      max-width: 780px;
+    }
+
+    .about-content p { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .step-number {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+
+    .step h3 { margin: 10px 0 6px; }
+
+    .step p { color: var(--muted); font-size: 14px; }
+
+    .status {
+      background: #edf3fb;
+      border: 1px solid #dce7f5;
+      border-radius: 14px;
+      padding: 25px 28px;
+    }
+
+    .status h3 { margin-top: 0; }
+
+    .status p { color: var(--muted); margin-bottom: 0; }
+
+    footer {
+      background: #172235;
+      color: #dce4ef;
+      padding: 38px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    footer p { color: #aebbd0; font-size: 13px; }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 700px) {
+      .nav-links { gap: 12px; font-size: 12px; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .hero { padding: 72px 0; }
+      section { padding: 55px 0; }
+      h1 { letter-spacing: -1.5px; }
+    }
+
+    @media (max-width: 430px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .nav-links { flex-wrap: wrap; }
+    }
+  </style>
 </head>
+
 <body>
-  <header>
-    <h1>Shorts Filtering</h1>
-    <p>Discover YouTube Shorts through meaningful content filters.</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>About the Project</h2>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">Shorts <span>Filtering</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">An independent project</span>
+      <h1>Discover the Shorts you're actually looking for.</h1>
       <p>
-        Shorts Filtering is an independently developed Chrome extension
-        designed to help users discover and filter YouTube Shorts.
+        Shorts Filtering explores a more structured way to discover
+        YouTube Shorts. Find relevant videos using content-based filters
+        instead of relying only on scrolling and browsing.
       </p>
-      <p>
-        The project focuses on cooking videos and cover songs,
-        using descriptive categories such as ingredients, cuisine,
-        equipment, original song, original singer and language.
-      </p>
-    </section>
+      <a class="button" href="#features">Explore the features</a>
+    </div>
+  </section>
 
-    <section>
-      <h2>Current Availability</h2>
-      <p>
-        Shorts Filtering is currently under development for private,
-        individual use. It is not publicly distributed or monetized.
-      </p>
-    </section>
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <h2>About the project</h2>
+        <p>A focused approach to discovering short-form video content.</p>
+      </div>
 
-    <section>
-      <h2>Contact</h2>
-      <p>For project-related inquiries, please use the contact information
-      provided in the project documentation.</p>
-    </section>
+      <div class="about-content">
+        <p>
+          Shorts Filtering is an independently developed Chrome extension
+          concept designed to help users discover YouTube Shorts through
+          structured, category-specific filters.
+        </p>
+        <p>
+          Rather than changing the YouTube interface, the project provides
+          a separate browsing experience where users can select filters
+          and explore matching video results.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Policies</h2>
-      <p>Privacy Policy and Terms of Service will be published here.</p>
-    </section>
-  </main>
+  <section id="features">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Explore content by category</h2>
+        <p>
+          Different types of content call for different ways to search.
+          Shorts Filtering is designed around that idea.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🍳</div>
+          <h3>Cooking Shorts</h3>
+          <p>
+            Discover cooking videos using filters that describe
+            the food and its preparation.
+          </p>
+          <ul>
+            <li>Ingredients</li>
+            <li>Cuisine</li>
+            <li>Equipment</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎵</div>
+          <h3>Cover Song Shorts</h3>
+          <p>
+            Explore musical performances through information
+            about the song and its original version.
+          </p>
+          <ul>
+            <li>Language</li>
+            <li>Original song</li>
+            <li>Original singer</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="about">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How it works</h2>
+        <p>A simple, category-based discovery flow.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">STEP 01</span>
+          <h3>Choose a channel</h3>
+          <p>Open a supported YouTube channel in your browser.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">STEP 02</span>
+          <h3>Apply filters</h3>
+          <p>Select a content category and the filters relevant to it.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">STEP 03</span>
+          <h3>Explore results</h3>
+          <p>Browse matching Shorts and open a video you want to watch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="status">
+        <h3>Project status</h3>
+        <p>
+          Shorts Filtering is currently an independent project in
+          development for individual use. It is not currently offered
+          as a public or commercial service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <strong>Shorts Filtering</strong>
+        <p>An independent content discovery project.</p>
+      </div>
+
+      <div class="footer-links">
+        <!-- Add policy page links after those pages are published. -->
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+      </div>
+    </div>
+
+    <p>
+      This project is not affiliated with, sponsored by, or endorsed by YouTube.
+    </p>
+    <p>© 2026 Shorts Filtering. All rights reserved.</p>
+  </div>
+</footer>
+
 </body>
 </html>
